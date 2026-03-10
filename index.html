@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokim | Outcome-Based Investing for Kenya</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #1a2a42;
+            --gold: #c9a227;
+            --gold-light: #e0c066;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --green: #00A651;
+            --red: #BB0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c9a227' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-size: 72px;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .hero-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 18px 40px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-text {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .btn-text::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .btn-text:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--navy-light);
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold);
+            font-family: 'Crimson Text', serif;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-navy {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .section-white {
+            background: var(--white);
+        }
+
+        .section-light {
+            background: var(--light-gray);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--navy);
+        }
+
+        .section-navy .section-title {
+            color: var(--white);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .section-navy .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Outcome Cards */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .outcome-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .outcome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .outcome-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .outcome-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .outcome-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .outcome-title {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+
+        .outcome-desc {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .outcome-link {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .outcome-link::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .outcome-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Strategy Section */
+        .strategy-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .strategy-content h3 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .strategy-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .strategy-list {
+            list-style: none;
+        }
+
+        .strategy-list li {
+            color: var(--white);
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .strategy-list li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .strategy-visual {
+            background: var(--navy-light);
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Calculator Section */
+        .calculator-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .calc-inputs h4 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: var(--navy);
+        }
+
+        .input-row {
+            margin-bottom: 24px;
+        }
+
+        .input-row label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .input-row input,
+        .input-row select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .input-row input:focus,
+        .input-row select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .calc-results {
+            background: var(--navy);
+            border-radius: 12px;
+            padding: 40px;
+            color: var(--white);
+        }
+
+        .result-main {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .result-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .result-value {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--white);
+            font-family: 'Crimson Text', serif;
+        }
+
+        .result-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .breakdown-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .breakdown-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .breakdown-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Team/Trust Section */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .trust-item {
+            padding: 30px;
+        }
+
+        .trust-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .trust-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .trust-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.1) 0%, transparent 70%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 56px;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .cta-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .footer-logo-text {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .footer-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 48px; }
+            .outcomes-grid { grid-template-columns: 1fr; }
+            .strategy-container { grid-template-columns: 1fr; }
+            .calc-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .cta-title { font-size: 36px; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .trust-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .calculator-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <div class="logo-mark">T</div>
+            <div class="logo-text">Tokim</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#outcomes">Outcomes</a></li>
+            <li><a href="#strategies">Strategies</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="nav-cta">Advisor Login</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Outcome-Based Investing</div>
+            <h1 class="hero-title">Investing for <em>what matters</em> to you</h1>
+            <p class="hero-subtitle">
+                We help Kenyan investors and financial advisors define, measure, and achieve 
+                specific investment outcomes—whether that's retirement income, education funding, 
+                or tax-efficient wealth preservation.
+            </p>
+            <div class="hero-cta">
+                <button class="btn-primary">Explore Outcomes</button>
+                <button class="btn-text">Meet Our Team →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">16.8%</div>
+            <div class="stat-label">Max T-Bill Yield</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">KES 2.4B</div>
+            <div class="stat-label">Assets Advised</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15%</div>
+            <div class="stat-label">Tax Savings Avg</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">CMA</div>
+            <div class="stat-label">Licensed & Regulated</div>
+        </div>
+    </div>
+
+    <!-- Outcomes Section -->
+    <section class="section section-white" id="outcomes">
+        <div class="section-header">
+            <div class="section-label">Investment Outcomes</div>
+            <h2 class="section-title">Designed for your specific goals</h2>
+            <p class="section-subtitle">
+                Unlike traditional approaches that focus on beating benchmarks, we start with 
+                your desired outcome and engineer the optimal path to achieve it within your 
+                risk and tax constraints.
+            </p>
+        </div>
+        <div class="outcomes-grid">
+            <div class="outcome-card">
+                <div class="outcome-icon">🎯</div>
+                <h3 class="outcome-title">Retirement Income</h3>
+                <p class="outcome-desc">
+                    Generate sustainable, inflation-protected income for retirement using 
+                    tax-efficient bond ladders and dividend-focused REITs.
+                </p>
+                <a href="#" class="outcome-link">Learn More →</a>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">🎓</div>
+                <h3 class="outcome-title">Education Funding</h3>
+                <p class="outcome-desc">
+                    Time-segregated portfolios that automatically derisk as school fees 
+                    approach, combining MMF liquidity with T-Bond growth.
+                </p>
+                <a href="#" class="outcome-link">Learn More →</a>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">🛡️</div>
+                <h3 class="outcome-title">Wealth Preservation</h3>
+                <p class="outcome-desc">
+                    Protect purchasing power against inflation and currency risk through 
+                    M-Akiba tax-free bonds and gold-backed ETFs.
+                </p>
+                <a href="#" class="outcome-link">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="section section-navy" id="strategies">
+        <div class="strategy-container">
+            <div class="strategy-content">
+                <div class="section-label">Our Approach</div>
+                <h3>The Tokim Real Risk Profile™</h3>
+                <p>
+                    Traditional risk questionnaires focus on how you feel about losses. 
+                    We focus on what you actually need: the minimum return required to 
+                    achieve your goal, and the maximum loss you can sustain without 
+                    derailing your plan.
+                </p>
+                <ul class="strategy-list">
+                    <li>Goal-based asset allocation, not age-based</li>
+                    <li>Tax-adjusted return optimization (KRA compliant)</li>
+                    <li>Dynamic rebalancing as goals approach</li>
+                    <li>Downside protection via structured T-Bill ladders</li>
+                    <li>Regular outcome probability updates</li>
+                </ul>
+            </div>
+            <div class="strategy-visual">
+                <canvas id="outcomeChart" height="300"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section section-light" id="calculator">
+        <div class="section-header" style="text-align: center; margin: 0 auto 60px;">
+            <div class="section-label">Outcome Calculator</div>
+            <h2 class="section-title">Will you reach your goal?</h2>
+            <p class="section-subtitle">
+                Calculate the probability of achieving your specific investment outcome 
+                based on current market yields and your contribution schedule.
+            </p>
+        </div>
+        <div class="calculator-container">
+            <div class="calc-grid">
+                <div class="calc-inputs">
+                    <h4>Your Goal</h4>
+                    <div class="input-row">
+                        <label>Target Amount (KES)</label>
+                        <input type="number" id="targetAmount" value="5000000" oninput="calculateOutcome()">
+                    </div>
+                    <div class="input-row">
+                        <label>Time Horizon (Years)</label>
+                        <input type="range" id="timeHorizon" min="1" max="20" value="10" oninput="updateYearDisplay(); calculateOutcome()">
+                        <div style="text-align: center; color: var(--navy); font-weight: 600; margin-top: 8px;">
+                            <span id="yearDisplay">10 Years</span>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <label>Monthly Contribution (KES)</label>
+                        <input type="number" id="monthlyContribution" value="25000" oninput="calculateOutcome()">
+                    </div>
+                    <div class="input-row">
+                        <label>Strategy</label>
+                        <select id="strategy" onchange="calculateOutcome()">
+                            <option value="conservative">Conservative (MMF + T-Bills)</option>
+                            <option value="balanced" selected>Balanced (M-Akiba + MMF)</option>
+                            <option value="growth">Growth (T-Bonds + REITs)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-results">
+                    <div class="result-main">
+                        <div class="result-label">Probability of Success</div>
+                        <div class="result-value" id="successProbability">78%</div>
+                    </div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Projected Value</div>
+                            <div class="breakdown-value" id="projectedValue">KES 5.8M</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Shortfall Risk</div>
+                            <div class="breakdown-value" style="color: #ff6b6b;" id="shortfallRisk">12%</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Expected Return</div>
+                            <div class="breakdown-value" id="expectedReturn">14.2%</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Tax Efficiency</div>
+                            <div class="breakdown-value" style="color: var(--gold);" id="taxEfficiency">High</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section section-white">
+        <div class="section-header" style="text-align: center;">
+            <div class="section-label">Why Tokim</div>
+            <h2 class="section-title">Built for Kenyan investors</h2>
+        </div>
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="trust-icon">🏛️</div>
+                <div class="trust-title">CMA Regulated</div>
+                <div class="trust-desc">Licensed by the Capital Markets Authority with segregated client assets</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">📊</div>
+                <div class="trust-title">Tax Optimized</div>
+                <div class="trust-desc">Every strategy considers KRA withholding tax and M-Akiba exemptions</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">💳</div>
+                <div class="trust-title">M-Pesa Integrated</div>
+                <div class="trust-desc">Invest and withdraw instantly via M-Pesa with zero transaction fees</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🎯</div>
+                <div class="trust-title">Outcome Focused</div>
+                <div class="trust-desc">We measure success by achieving your goals, not beating arbitrary benchmarks</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to invest in <em>outcomes</em>?</h2>
+            <p class="cta-subtitle">
+                Connect with a Tokim advisor to design your personalized outcome-based strategy.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary">Schedule Consultation</button>
+                <button class="btn-text" style="color: white;">Explore Strategies →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-mark">T</div>
+                    <div class="footer-logo-text">Tokim</div>
+                </div>
+                <p class="footer-desc">
+                    Kenya's premier outcome-based investment advisory firm. 
+                    Licensed by the CMA to provide fund management and 
+                    investment advisory services.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">X</a>
+                    <a href="#" class="social-link">f</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-title">Solutions</div>
+                <ul class="footer-links">
+                    <li><a href="#">Retirement Income</a></li>
+                    <li><a href="#">Education Funding</a></li>
+                    <li><a href="#">Wealth Preservation</a></li>
+                    <li><a href="#">Tax Optimization</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-title">Resources</div>
+                <ul class="footer-links">
+                    <li><a href="#">Market Insights</a></li>
+                    <li><a href="#">Tax Guides</a></li>
+                    <li><a href="#">Advisor Portal</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2024 Tokim Capital Limited. All rights reserved.</div>
+            <div class="footer-badge">
+                <span>🛡️</span>
+                <span>CMA Licensed • KRA Compliant</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            initOutcomeChart();
+            calculateOutcome();
+        });
+
+        // Outcome Probability Chart
+        function initOutcomeChart() {
+            const ctx = document.getElementById('outcomeChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Year 1', 'Year 3', 'Year 5', 'Year 7', 'Year 10', 'Year 12', 'Year 15'],
+                    datasets: [{
+                        label: 'Conservative (90% probability)',
+                        data: [100, 115, 132, 151, 173, 185, 210],
+                        borderColor: '#6b7280',
+                        borderDash: [5, 5],
+                        fill: false
+                    }, {
+                        label: 'Your Outcome Path',
+                        data: [100, 118, 140, 166, 198, 235, 280],
+                        borderColor: '#c9a227',
+                        backgroundColor: 'rgba(201, 162, 39, 0.1)',
+                        fill: true,
+                        borderWidth: 3
+                    }, {
+                        label: 'Aggressive (60% probability)',
+                        data: [100, 125, 158, 200, 252, 318, 400],
+                        borderColor: '#00A651',
+                        borderDash: [5, 5],
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#fff', usePointStyle: true }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#9ca3af' },
+                            title: { display: true, text: 'Portfolio Value (Indexed)', color: '#9ca3af' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Calculator Logic
+        function updateYearDisplay() {
+            const years = document.getElementById('timeHorizon').value;
+            document.getElementById('yearDisplay').textContent = years + (years == 1 ? ' Year' : ' Years');
+        }
+
+        function calculateOutcome() {
+            const target = parseFloat(document.getElementById('targetAmount').value) || 0;
+            const years = parseInt(document.getElementById('timeHorizon').value);
+            const monthly = parseFloat(document.getElementById('monthlyContribution').value) || 0;
+            const strategy = document.getElementById('strategy').value;
+
+            // Strategy parameters
+            const strategies = {
+                conservative: { return: 0.13, volatility: 0.05, taxEff: 'Medium' },
+                balanced: { return: 0.142, volatility: 0.08, taxEff: 'High' },
+                growth: { return: 0.155, volatility: 0.12, taxEff: 'Medium' }
+            };
+
+            const s = strategies[strategy];
+            
+            // Future value calculation
+            const months = years * 12;
+            const monthlyReturn = s.return / 12;
+            const fv = monthly * ((Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn);
+            
+            // Probability of success (simplified Monte Carlo approximation)
+            const gap = target - fv;
+            const probability = Math.min(95, Math.max(50, 100 - (gap / target * 100) + (s.return * 100 - 13) * 5));
+            
+            // Shortfall risk
+            const shortfall = Math.max(0, 100 - probability);
+            
+            // Update display
+            document.getElementById('successProbability').textContent = Math.round(probability) + '%';
+            document.getElementById('projectedValue').textContent = 'KES ' + (fv / 1000000).toFixed(1) + 'M';
+            document.getElementById('shortfallRisk').textContent = shortfall + '%';
+            document.getElementById('expectedReturn').textContent = (s.return * 100).toFixed(1) + '%';
+            document.getElementById('taxEfficiency').textContent = s.taxEff;
+            
+            // Color coding
+            const probElement = document.getElementById('successProbability');
+            if (probability >= 80) probElement.style.color = '#00A651';
+            else if (probability >= 60) probElement.style.color = '#c9a227';
+            else probElement.style.color = '#ef4444';
+        }
+    </script>
+</body>
+</html>
